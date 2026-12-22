@@ -13,6 +13,8 @@ jobs:
         with:
           gradle-version: 9.5.0
       - run: unzip CamLive.zip
+      - run: echo "org.gradle.jvmargs=-Xmx4g" >> CamLive/gradle.properties
+      - run: sed -i 's/minSdk = 24/minSdk = 26/' CamLive/app/build.gradle.kts
       - run: gradle -p CamLive :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
